@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <LinearLayout
+        android:id="@+id/header_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#FFF9C4"
+        android:paddingTop="64dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:paddingHorizontal="20dp"
+            android:minHeight="30dp">
+
+            <ImageView
+            android:id="@+id/btn_back"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="#000000"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Proses Pesanan"
+                android:fontFamily="@font/sora_bold"
+                android:textSize="18sp"
+                android:textColor="#000000"
+                android:includeFontPadding="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="3"
+            android:gravity="bottom"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <FrameLayout
+                android:id="@+id/tab_pickup_container"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:clipChildren="false">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/tab_pickup_shadow"
+                    android:layout_width="match_parent"
+                    android:layout_height="68dp"
+                    android:layout_gravity="bottom"
+                    android:visibility="visible"
+                    app:cardBackgroundColor="#F9E79F"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:shapeAppearanceOverlay="@style/TopRoundedCard"/>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/tab_pickup_main"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_gravity="bottom"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:shapeAppearanceOverlay="@style/TopRoundedCard">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/tv_pickup_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Ambil di Toko"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/sora_bold"
+                            android:textColor="#BCAA28"/>
+                        <TextView
+                            android:id="@+id/tv_pickup_desc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Pesan &amp; ambil"
+                            android:textSize="9sp"
+                            android:fontFamily="@font/sora"
+                            android:textColor="#BCAA28"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/tab_dinein_container"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:clipChildren="false"
+                android:layout_marginStart="-4dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/tab_dinein_shadow"
+                    android:layout_width="match_parent"
+                    android:layout_height="68dp"
+                    android:layout_gravity="bottom"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="#B3E5FC"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:shapeAppearanceOverlay="@style/TopRoundedCard"/>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/tab_dinein_main"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_gravity="bottom"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:shapeAppearanceOverlay="@style/TopRoundedCard">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/tv_dinein_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Makan di Tempat"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/sora_bold"
+                            android:textColor="#9E9E9E"/>
+                        <TextView
+                            android:id="@+id/tv_dinein_desc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Duduk manis"
+                            android:textSize="9sp"
+                            android:fontFamily="@font/sora"
+                            android:textColor="#9E9E9E"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/tab_delivery_container"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:clipChildren="false"
+                android:layout_marginStart="-4dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/tab_delivery_shadow"
+                    android:layout_width="match_parent"
+                    android:layout_height="68dp"
+                    android:layout_gravity="bottom"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="#C8E6C9"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:shapeAppearanceOverlay="@style/TopRoundedCard"/>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/tab_delivery_main"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_gravity="bottom"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:shapeAppearanceOverlay="@style/TopRoundedCard">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/tv_delivery_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Pesan Antar"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/sora_bold"
+                            android:textColor="#9E9E9E"/>
+                        <TextView
+                            android:id="@+id/tv_delivery_desc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Kirim ke rumah"
+                            android:textSize="9sp"
+                            android:fontFamily="@font/sora"
+                            android:textColor="#9E9E9E"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </FrameLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/fragment_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="#FFFFFF"
+        app:layout_constraintTop_toBottomOf="@id/header_layout"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

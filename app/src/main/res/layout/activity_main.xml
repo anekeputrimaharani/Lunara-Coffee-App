@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    tools:context=".MainActivity">
+
+    <FrameLayout
+        android:id="@+id/fragment_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/container_pending_payment" /> <com.google.android.material.card.MaterialCardView
+    android:id="@+id/container_pending_payment"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="12dp"
+    android:visibility="gone"
+    app:cardBackgroundColor="#FFF8E1"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="4dp"
+    app:strokeColor="#FFC107"
+    app:strokeWidth="1dp"
+    app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@android:drawable/ic_menu_recent_history"
+            app:tint="#5D3B1E" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ayo selesaikan pembayaranmu!"
+                android:fontFamily="@font/sora_bold"
+                android:textColor="#5D3B1E"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tv_timer_payment"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sisa waktu: 04:59"
+                android:fontFamily="@font/sora"
+                android:textColor="#D00C0C"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_bayar_sekarang"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="BAYAR"
+            android:textColor="#5D3B1E"
+            android:fontFamily="@font/sora_bold"
+            android:textSize="12sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/bottom_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:elevation="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:id="@+id/nav_beranda"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/nav_menu"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+            <ImageView android:id="@+id/iv_beranda" android:layout_width="50dp" android:layout_height="50dp" android:padding="13dp" android:src="@drawable/homepage_logo" android:background="@drawable/bg_circle"/>
+            <TextView android:id="@+id/tv_beranda" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#5D3B1F" android:fontFamily="@font/sora_bold" android:text="Beranda" android:textSize="12sp" android:layout_marginTop="4dp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_menu"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            app:layout_constraintStart_toEndOf="@id/nav_beranda"
+            app:layout_constraintEnd_toStartOf="@id/nav_hadiah"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+            <ImageView android:id="@+id/iv_menu" android:layout_width="50dp" android:layout_height="50dp" android:padding="13dp" android:src="@drawable/menu_logo" app:tint="#9E9E9E" android:background="@drawable/bg_circle"/>
+            <TextView android:id="@+id/tv_menu" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#9E9E9E" android:fontFamily="@font/sora_semibold" android:text="Menu" android:textSize="12sp" android:layout_marginTop="4dp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_hadiah"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            app:layout_constraintStart_toEndOf="@id/nav_menu"
+            app:layout_constraintEnd_toStartOf="@id/nav_pesanan"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+            <ImageView android:id="@+id/iv_hadiah" android:layout_width="50dp" android:layout_height="50dp" android:padding="13dp" android:src="@drawable/hadiah_logo" app:tint="#9E9E9E" android:background="@drawable/bg_circle"/>
+            <TextView android:id="@+id/tv_hadiah" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#9E9E9E" android:fontFamily="@font/sora_semibold" android:text="Hadiah" android:textSize="12sp" android:layout_marginTop="4dp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_pesanan"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            app:layout_constraintStart_toEndOf="@id/nav_hadiah"
+            app:layout_constraintEnd_toStartOf="@id/nav_akun"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+            <ImageView android:id="@+id/iv_pesanan" android:layout_width="50dp" android:layout_height="50dp" android:padding="13dp" android:src="@drawable/pesanan_logo" app:tint="#9E9E9E" android:background="@drawable/bg_circle"/>
+            <TextView android:id="@+id/tv_pesanan" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#9E9E9E" android:fontFamily="@font/sora_semibold" android:text="Pesanan" android:textSize="12sp" android:layout_marginTop="4dp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_akun"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            app:layout_constraintStart_toEndOf="@id/nav_pesanan"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+            <ImageView android:id="@+id/iv_akun" android:layout_width="50dp" android:layout_height="50dp" android:padding="13dp" android:src="@drawable/profile_logo" app:tint="#9E9E9E" android:background="@drawable/bg_circle"/>
+            <TextView android:id="@+id/tv_akun" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#9E9E9E" android:fontFamily="@font/sora_semibold" android:text="Akun" android:textSize="12sp" android:layout_marginTop="4dp"/>
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

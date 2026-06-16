@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_beranda"
+        android:icon="@drawable/homepage_logo"
+        android:title="@string/beranda" />
+
+    <item
+        android:id="@+id/nav_menu"
+        android:icon="@drawable/menu_logo"
+        android:title="@string/menu" />
+
+    <item
+        android:id="@+id/nav_hadiah"
+        android:icon="@drawable/hadiah_logo"
+        android:title="@string/hadiah" />
+
+    <item
+        android:id="@+id/nav_pesanan"
+        android:icon="@drawable/pesanan_logo"
+        android:title="@string/pesanan" />
+
+    <item
+        android:id="@+id/nav_akun"
+        android:icon="@drawable/profile_logo"
+        android:title="@string/akun" />
+</menu>

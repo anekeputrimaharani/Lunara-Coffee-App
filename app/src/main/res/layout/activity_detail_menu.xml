@@ -1,0 +1,538 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        app:elevation="0dp">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="48dp"
+            android:background="#FFFFFF"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:title="">
+
+            <TextView
+                android:id="@+id/tvToolbarTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Lunara Menu"
+                android:textColor="#5D4037"
+                android:textSize="18sp"
+                android:fontFamily="@font/sora_bold"
+                android:layout_gravity="center"/>
+
+        </androidx.appcompat.widget.Toolbar>
+    </com.google.android.material.appbar.AppBarLayout>
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:paddingBottom="160dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="0dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="0dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#00000000">
+
+                <ImageView
+                    android:id="@+id/ivDetailGambar"
+                    android:layout_width="match_parent"
+                    android:layout_height="190dp"
+                    android:src="@drawable/detail_lunara_cocoa_cream"
+                    android:scaleType="centerCrop"
+                    android:adjustViewBounds="true"/>
+
+            </androidx.cardview.widget.CardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/tvDetailNama"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Nama Menu"
+                    android:textSize="22sp"
+                    android:fontFamily="@font/sora_medium"
+                    android:textColor="#000000" />
+
+                <TextView
+                    android:id="@+id/tvDetailDeskripsi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Deskripsi menu..."
+                    android:fontFamily="@font/sora_light"
+                    android:textColor="#757575"
+                    android:textSize="12sp"
+                    android:maxLines="2"
+                    android:ellipsize="end"/>
+
+                <TextView
+                    android:id="@+id/tvDetailHarga"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Rp 0"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/sora_bold"
+                    android:textColor="#5D4037" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#EEEEEE"
+                    android:layout_marginVertical="16dp"/>
+
+                <LinearLayout
+                    android:id="@+id/layoutOptions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvLabelUkuran"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ukuran Gelas"
+                        android:fontFamily="@font/sora_bold"
+                        style="@style/LabelOption"/>
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/chipGroupSize"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:singleSelection="true"
+                        app:selectionRequired="true">
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipSizeSmall"
+                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Gelas Kecil"
+                            android:checked="true"
+                            app:chipStrokeWidth="1.5dp"
+                            android:textColor="@color/selector_chip_text_lunara"
+                            app:chipBackgroundColor="@drawable/selector_chip_background_lunara"
+                            app:chipStrokeColor="@color/selector_chip_stroke_lunara"/>
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipSizeMedium"
+                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Gelas Sedang"
+                            app:chipStrokeWidth="1.5dp"
+                            android:textColor="@color/selector_chip_text_lunara"
+                            app:chipStrokeColor="@color/selector_chip_stroke_lunara"
+                            app:chipBackgroundColor="@drawable/selector_chip_background_lunara"/>
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipSizeLarge"
+                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Gelas Besar"
+                            app:chipStrokeWidth="1.5dp"
+                            android:textColor="@color/selector_chip_text_lunara"
+                            app:chipStrokeColor="@color/selector_chip_stroke_lunara"
+                            app:chipBackgroundColor="@drawable/selector_chip_background_lunara"/>
+                    </com.google.android.material.chip.ChipGroup>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tingkat Gula"
+                        android:fontFamily="@font/sora_bold"
+                        style="@style/LabelOption"/>
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/chipGroupSugar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:singleSelection="true"
+                        app:selectionRequired="true">
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipSugarNormal"
+                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Gula Normal"
+                            app:chipStrokeWidth="1.5dp"
+                            android:checked="true"
+                            android:textColor="@color/selector_chip_text_lunara"
+                            app:chipBackgroundColor="@drawable/selector_chip_background_lunara"
+                            app:chipStrokeColor="@color/selector_chip_stroke_lunara"/>
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipSugarLess"
+                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Gula Sedikit"
+                            app:chipStrokeWidth="1.5dp"
+                            android:textColor="@color/selector_chip_text_lunara"
+                            app:chipBackgroundColor="@drawable/selector_chip_background_lunara"
+                            app:chipStrokeColor="@color/selector_chip_stroke_lunara"/>
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipSugarNone"
+                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Tanpa Gula"
+                            app:chipStrokeWidth="1.5dp"
+                            android:textColor="@color/selector_chip_text_lunara"
+                            app:chipBackgroundColor="@drawable/selector_chip_background_lunara"
+                            app:chipStrokeColor="@color/selector_chip_stroke_lunara"/>
+                    </com.google.android.material.chip.ChipGroup>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Jumlah Es"
+                        android:fontFamily="@font/sora_bold"
+                        style="@style/LabelOption"/>
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/chipGroupIce"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:singleSelection="true"
+                        app:selectionRequired="true">
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipIceNormal"
+                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Normal Es"
+                            app:chipStrokeWidth="1.5dp"
+                            android:checked="true"
+                            android:textColor="@color/selector_chip_text_lunara"
+                            app:chipBackgroundColor="@drawable/selector_chip_background_lunara"
+                            app:chipStrokeColor="@color/selector_chip_stroke_lunara"/>
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipIceLess"
+                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Es Lebih Sedikit"
+                            app:chipStrokeWidth="1.5dp"
+                            android:textColor="@color/selector_chip_text_lunara"
+                            app:chipBackgroundColor="@drawable/selector_chip_background_lunara"
+                            app:chipStrokeColor="@color/selector_chip_stroke_lunara"/>
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipIceNone"
+                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Tanpa Es"
+                            app:chipStrokeWidth="1.5dp"
+                            android:textColor="@color/selector_chip_text_lunara"
+                            app:chipBackgroundColor="@drawable/selector_chip_background_lunara"
+                            app:chipStrokeColor="@color/selector_chip_stroke_lunara"/>
+                    </com.google.android.material.chip.ChipGroup>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Pilih Temperatur"
+                        android:fontFamily="@font/sora_bold"
+                        style="@style/LabelOption"/>
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/chipGroupTemp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:singleSelection="true"
+                        app:selectionRequired="true">
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipCold"
+                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Dingin"
+                            app:chipStrokeWidth="1.5dp"
+                            android:checked="true"
+                            android:textColor="@color/selector_chip_text_lunara"
+                            app:chipBackgroundColor="@drawable/selector_chip_background_lunara"
+                            app:chipStrokeColor="@color/selector_chip_stroke_lunara"/>
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipHot"
+                            style="@style/Widget.MaterialComponents.Chip.Choice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Panas"
+                            app:chipStrokeWidth="1.5dp"
+                            android:textColor="@color/selector_chip_text_lunara"
+                            app:chipBackgroundColor="@drawable/selector_chip_background_lunara"
+                            app:chipStrokeColor="@color/selector_chip_stroke_lunara"/>
+                    </com.google.android.material.chip.ChipGroup>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#EEEEEE"
+                        android:layout_marginVertical="16dp"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/tvLabelSusu"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Pilih Susu"
+                            style="@style/LabelOption" />
+                        <TextView
+                            android:id="@+id/ketSusu"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Wajib, pilih 1"
+                            android:textSize="12sp"
+                            android:textColor="#757575"
+                            android:layout_marginTop="14dp"/>
+                    </LinearLayout>
+
+                    <RadioGroup
+                        android:id="@+id/rgMilk"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <RadioButton
+                            android:id="@+id/rbMilkFresh"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Susu Segar (+Rp 0)"
+                            android:checked="true"
+                            android:layoutDirection="rtl"
+                            android:textAlignment="textStart"
+                            android:paddingVertical="12dp"
+                            app:buttonTint="@color/selector_button_lunara"
+                            app:useMaterialThemeColors="false"/>
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="2dp"
+                            android:background="@drawable/line_dashed"
+                            android:layerType="software"/>
+                        <RadioButton
+                            android:id="@+id/rbMilkOat"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Susu Oat (+Rp 7.000)"
+                            android:layoutDirection="rtl"
+                            android:textAlignment="textStart"
+                            android:paddingVertical="12dp"
+                            app:buttonTint="@color/selector_button_lunara"
+                            app:useMaterialThemeColors="false"/>
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="2dp"
+                            android:background="@drawable/line_dashed"
+                            android:layerType="software"/>
+                        <RadioButton
+                            android:id="@+id/rbMilkAlmond"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Susu Almond (+Rp 7.000)"
+                            android:layoutDirection="rtl"
+                            android:textAlignment="textStart"
+                            android:paddingVertical="12dp"
+                            app:buttonTint="@color/selector_button_lunara"
+                            app:useMaterialThemeColors="false"/>
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="2dp"
+                            android:background="@drawable/line_dashed"
+                            android:layerType="software"/>
+                        <RadioButton
+                            android:id="@+id/rbMilkCoconut"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Susu Kelapa (+Rp 7.000)"
+                            android:layoutDirection="rtl"
+                            android:textAlignment="textStart"
+                            android:paddingVertical="12dp"
+                            app:buttonTint="@color/selector_button_lunara"
+                            app:useMaterialThemeColors="false"/>
+                    </RadioGroup>
+
+                    <View
+                        android:id="@+id/lineSirup"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#EEEEEE"
+                        android:layout_marginVertical="16dp"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/tvLabelSirup"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Tambah Sirup"
+                            style="@style/LabelOption" />
+                        <TextView
+                            android:id="@+id/ketSirup"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Opsional"
+                            android:textSize="12sp"
+                            android:textColor="#757575"
+                            android:layout_marginTop="14dp"/>
+                    </LinearLayout>
+
+                    <CheckBox
+                        android:id="@+id/cbSyrupVanilla"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Vanila (+Rp 6.000)"
+                        android:layoutDirection="rtl"
+                        android:textAlignment="textStart"
+                        android:paddingVertical="12dp"
+                        android:buttonTint="@color/selector_button_lunara"/>
+                    <View
+                        android:id="@+id/lineSirupVanilla"
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:background="@drawable/line_dashed"
+                        android:layerType="software"/>
+                    <CheckBox
+                        android:id="@+id/cbSyrupCaramel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Karamel (+Rp 7.000)"
+                        android:layoutDirection="rtl"
+                        android:textAlignment="textStart"
+                        android:paddingVertical="12dp"
+                        android:buttonTint="@color/selector_button_lunara"/>
+                    <View
+                        android:id="@+id/lineSirupCaramel"
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:background="@drawable/line_dashed"
+                        android:layerType="software"/>
+                    <CheckBox
+                        android:id="@+id/cbSyrupHazelnut"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Hazelnut (+Rp 8.000)"
+                        android:layoutDirection="rtl"
+                        android:textAlignment="textStart"
+                        android:paddingVertical="12dp"
+                        android:buttonTint="@color/selector_button_lunara"/>
+
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#FFFFFF"
+        android:elevation="24dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvPointInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Kamu berpotensi mendapatkan 0 Lunara Poin"
+            android:background="#EFEBE9"
+            android:textColor="#5D4037"
+            android:textSize="12sp"
+            android:textStyle="normal"
+            android:gravity="center"
+            android:padding="8dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="18dp"
+            android:paddingBottom="32dp"
+            android:paddingHorizontal="24dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvTotalBayar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Rp 0"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="#000000"/>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:id="@+id/btnMinus"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/minus_circle" />
+
+                    <TextView
+                        android:id="@+id/tvJumlahOrder"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="1"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginHorizontal="16dp"/>
+
+                    <ImageView
+                        android:id="@+id/btnPlus"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/plus_circle" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddToCart"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:text="Tambah ke Keranjang"
+                android:textSize="16sp"
+                android:fontFamily="@font/sora_bold"
+                app:cornerRadius="25dp"
+                android:backgroundTint="#5D4037"/>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
